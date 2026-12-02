@@ -1,0 +1,148 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+  gap: 18px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.field label {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 14px;
+  border: 1px solid rgba(190, 205, 235, 0.16);
+  background: rgba(6, 10, 22, 0.55);
+  color: var(--text);
+  font-size: 16px;
+  line-height: 1.5;
+  outline: none;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.4s,
+    background-color 0.3s;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: #5d677d;
+}
+
+.field input:hover,
+.field textarea:hover {
+  border-color: rgba(190, 205, 235, 0.28);
+}
+
+.field input:focus,
+.field textarea:focus {
+  border-color: rgba(220, 230, 250, 0.55);
+  background: rgba(10, 16, 32, 0.75);
+  box-shadow: 0 0 0 4px rgba(170, 190, 230, 0.12);
+}
+
+.field input[aria-invalid="true"],
+.field textarea[aria-invalid="true"] {
+  border-color: rgba(242, 184, 181, 0.7);
+}
+
+.fieldFooter {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.count {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.error,
+.formError {
+  font-size: 13px;
+  color: #f2b8b5;
+}
+
+.formError {
+  margin: 0;
+}
+
+.submitRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-top: 4px;
+}
+
+.trap {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.success {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 12px 0;
+  animation: successIn 0.7s var(--ease-out) both;
+}
+
+.successIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--silver-btn);
+  color: var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: glow 4s ease-in-out infinite;
+}
+
+.successTitle {
+  margin: 4px 0 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(20px, 2.2vw, 26px);
+  letter-spacing: -0.03em;
+}
+
+@keyframes successIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    filter: blur(0);
+  }
+}

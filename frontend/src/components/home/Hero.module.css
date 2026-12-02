@@ -1,0 +1,142 @@
+.hero {
+  position: relative;
+  margin-top: -60px; /* slide under the floating nav (its in-flow height) */
+  min-height: 900px;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  /* Shown until the 3D canvas has drawn its first frame (and when WebGL is unavailable). */
+  background: radial-gradient(circle at 72% 45%, #1d2742 0%, #0b1222 32%, var(--bg) 68%);
+}
+
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transform: scale(1.06);
+  transition:
+    opacity 1.8s var(--ease-out),
+    transform 2.4s var(--ease-out);
+}
+
+.canvas[data-ready="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(90deg, rgba(4, 7, 15, 0.82) 0%, rgba(4, 7, 15, 0.25) 48%, transparent 70%),
+    linear-gradient(180deg, transparent 55%, var(--bg) 100%);
+}
+
+.content {
+  position: relative;
+  padding-bottom: 88px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.status {
+  background: rgba(10, 16, 32, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: border-color 0.4s;
+}
+
+.status:hover {
+  border-color: rgba(220, 230, 250, 0.35);
+}
+
+.name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(56px, 9.2vw, 148px);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  padding-bottom: 0.05em;
+}
+
+.tagline {
+  margin: 0;
+  max-width: 540px;
+  font-size: clamp(18px, 1.7vw, 22px);
+  line-height: 1.45;
+  color: var(--text-soft);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.footer {
+  align-self: stretch;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  font-size: 13px;
+}
+
+.mouse {
+  width: 22px;
+  height: 34px;
+  border-radius: 12px;
+  border: 1px solid rgba(190, 205, 235, 0.35);
+  display: flex;
+  justify-content: center;
+  padding-top: 7px;
+}
+
+.mouse span {
+  width: 3px;
+  height: 7px;
+  border-radius: 2px;
+  background: var(--text);
+  animation: wheel 1.8s ease-in-out infinite;
+}
+
+@keyframes wheel {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  70% {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero {
+    min-height: 760px;
+  }
+
+  .shade {
+    background:
+      linear-gradient(180deg, rgba(4, 7, 15, 0.1) 0%, rgba(4, 7, 15, 0.55) 55%, var(--bg) 100%);
+  }
+
+  .content {
+    padding-bottom: 56px;
+  }
+
+  .footer span:first-child {
+    display: none;
+  }
+}

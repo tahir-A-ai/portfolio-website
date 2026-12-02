@@ -1,0 +1,140 @@
+.prose {
+  font-size: 18px;
+  line-height: 1.75;
+  color: var(--text-body);
+}
+
+.prose > :first-child {
+  margin-top: 0;
+}
+
+.prose p {
+  margin: 0 0 1.4em;
+}
+
+.prose h2,
+.prose h3 {
+  margin: 2.2em 0 0.8em;
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.prose h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+}
+
+.prose h3 {
+  font-size: clamp(19px, 2vw, 22px);
+}
+
+.prose a {
+  color: #fff;
+  text-decoration: underline;
+  text-decoration-color: rgba(190, 205, 235, 0.4);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.3s;
+}
+
+.prose a:hover {
+  text-decoration-color: #fff;
+}
+
+.prose strong {
+  color: #fff;
+  font-weight: 600;
+}
+
+.prose ul,
+.prose ol {
+  margin: 0 0 1.4em;
+  padding-left: 1.3em;
+}
+
+.prose li {
+  margin: 0.45em 0;
+  padding-left: 0.3em;
+}
+
+.prose li::marker {
+  color: var(--text-muted);
+}
+
+.prose blockquote {
+  margin: 2em 0;
+  padding: 4px 0 4px 22px;
+  border-left: 2px solid rgba(190, 205, 235, 0.35);
+  font-family: var(--font-display);
+  font-size: 1.05em;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+
+.prose blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.prose hr {
+  margin: 3em 0;
+  border: 0;
+  border-top: 1px solid var(--line);
+}
+
+.prose :not(pre) > code {
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: rgba(140, 165, 215, 0.1);
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  font-size: 0.88em;
+  color: #fff;
+}
+
+.prose pre {
+  margin: 1.8em 0;
+  padding: 22px 24px;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  background: rgba(6, 10, 22, 0.75);
+  overflow-x: auto;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.prose pre code {
+  font-family: ui-monospace, "Cascadia Code", Consolas, monospace;
+  color: var(--text-soft);
+  background: none;
+}
+
+.prose em {
+  color: var(--text-soft);
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  margin: 1.8em 0;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+}
+
+.prose table {
+  width: 100%;
+  margin: 1.8em 0;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+
+.prose th,
+.prose td {
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.prose th {
+  color: var(--text);
+  font-weight: 600;
+}

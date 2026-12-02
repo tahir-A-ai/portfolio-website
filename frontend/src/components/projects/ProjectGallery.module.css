@@ -1,0 +1,42 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(500px, 100%), 1fr));
+  gap: 20px;
+}
+
+.fresh {
+  animation: fadeup 0.8s var(--ease-out) both;
+}
+
+.more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  margin-top: 40px;
+  min-height: 52px;
+  font-size: 14px;
+}
+
+.error {
+  color: #f2b8b5;
+  font-size: 14px;
+}
+
+.github {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text);
+  transition: color 0.3s;
+}
+
+.github:hover {
+  color: #fff;
+}
+
+.empty {
+  padding: 48px 0;
+  text-align: center;
+}

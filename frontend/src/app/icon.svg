@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="orb" cx="0.32" cy="0.28" r="0.85">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#8d97ab"/>
+      <stop offset="1" stop-color="#1c2338"/>
+    </radialGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#04070f"/>
+  <circle cx="32" cy="32" r="22" fill="url(#orb)"/>
+  <text x="32" y="38.5" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="17" font-weight="900" fill="#04070f" letter-spacing="-1">TA</text>
+</svg>

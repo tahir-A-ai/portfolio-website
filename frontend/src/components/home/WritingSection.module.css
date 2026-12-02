@@ -1,0 +1,13 @@
+.list {
+  border-radius: var(--radius-card);
+  background: rgba(140, 165, 215, 0.04);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.empty {
+  margin: 0;
+  padding: 32px 28px;
+}
