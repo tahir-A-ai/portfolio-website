@@ -23,7 +23,7 @@ export function Hero() {
           {site.tagline}
         </p>
         <div className={`${styles.actions} blur-in`} style={{ animationDelay: "1s" }}>
-          <Link href="/#contact" className="btn btn-silver">
+          <Link href="/hire" className="btn btn-silver">
             Hire me for a project <ArrowRight size={16} />
           </Link>
           <a href={site.academicCvUrl} className="btn btn-glass" download>

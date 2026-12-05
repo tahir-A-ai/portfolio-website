@@ -41,7 +41,8 @@ export function SiteHeader() {
 
         <ul className={styles.links}>
           {navLinks.map((link) => {
-            const active = link.href === "/blog" && pathname.startsWith("/blog");
+            // Page links (not "/#section" anchors) are highlighted on their own pages.
+            const active = !link.href.includes("#") && pathname.startsWith(link.href);
             return (
               <li key={link.href}>
                 <Link href={link.href} className={active ? styles.active : undefined} aria-current={active ? "page" : undefined}>
