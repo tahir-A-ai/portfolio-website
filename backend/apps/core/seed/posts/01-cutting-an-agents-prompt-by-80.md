@@ -1,6 +1,7 @@
 ---
 title: Cutting an agent's prompt by 80%
 slug: cutting-an-agents-prompt-by-80
+research: true
 published_at: 2026-11-14T10:00:00+05:00
 excerpt: What happened when I replaced a code-writing agent with plain JSON tool calls, and how I checked it still worked.
 ---

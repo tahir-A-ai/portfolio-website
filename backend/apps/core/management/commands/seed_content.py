@@ -83,6 +83,7 @@ class Command(BaseCommand):
                 defaults={
                     "title": meta["title"],
                     "excerpt": meta["excerpt"],
+                    "is_research_note": meta.get("research", "").lower() == "true",
                     "body": meta["body"],
                     "status": Post.Status.PUBLISHED,
                     "published_at": datetime.fromisoformat(meta["published_at"]),

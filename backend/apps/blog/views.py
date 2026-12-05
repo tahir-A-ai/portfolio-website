@@ -13,13 +13,22 @@ from .serializers import PostDetailSerializer, PostListSerializer
 
 
 class PostListView(generics.ListAPIView):
-    """Published posts, newest first. Supports ?page= and ?page_size=."""
+    """
+    Published posts, newest first. Supports ?page= and ?page_size=.
+
+    Blog posts by default; ?research=true lists research notes instead and
+    ?research=all lists both.
+    """
 
     serializer_class = PostListSerializer
     pagination_class = StandardPagination
 
     def get_queryset(self):
-        return Post.objects.published()
+        queryset = Post.objects.published()
+        research = self.request.query_params.get("research", "").lower()
+        if research == "all":
+            return queryset
+        return queryset.filter(is_research_note=research in ("true", "1"))
 
 
 class PostDetailView(generics.RetrieveAPIView):

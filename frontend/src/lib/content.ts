@@ -20,6 +20,7 @@ export const navLinks = [
   { label: "Work", href: "/#work" },
   { label: "Experience", href: "/#experience" },
   { label: "Hire", href: "/hire" },
+  { label: "Research", href: "/research" },
   { label: "Writing", href: "/blog" },
   { label: "About", href: "/#about" },
 ];
@@ -54,6 +55,7 @@ export const education = {
   period: "Oct 2021 — Aug 2025",
   degree: "BS Software Engineering",
   school: "Abasyn University Peshawar",
+  coursework: ["Data Structures & Algorithms", "Object-Oriented Programming", "Software Engineering", "Data Science", "Database Management Systems"],
   stats: [
     { value: "3.59", label: "CGPA" },
     { value: "Dean's List", label: "of Honor" },

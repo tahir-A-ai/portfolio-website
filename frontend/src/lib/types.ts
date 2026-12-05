@@ -9,6 +9,7 @@ export type PostSummary = {
   slug: string;
   title: string;
   excerpt: string;
+  is_research_note: boolean;
   cover_image: string | null;
   cover_alt: string;
   published_at: string;

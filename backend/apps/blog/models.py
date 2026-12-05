@@ -27,6 +27,11 @@ class Post(models.Model):
         blank=True,
         help_text="Used in the post's address. Leave blank to generate it from the title.",
     )
+    is_research_note = models.BooleanField(
+        "research note",
+        default=False,
+        help_text="Show on the Research page instead of the blog. Use for technical write-ups of your own experiments.",
+    )
     excerpt = models.CharField(
         max_length=300,
         help_text="One or two sentences shown in post lists.",

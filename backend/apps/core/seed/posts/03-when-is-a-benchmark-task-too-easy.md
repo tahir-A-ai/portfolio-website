@@ -1,6 +1,7 @@
 ---
 title: When is a benchmark task too easy?
 slug: when-is-a-benchmark-task-too-easy
+research: true
 published_at: 2026-09-30T10:00:00+05:00
 excerpt: Calibrating long-horizon ML engineering tasks against real frontier-agent runs: pass rates, step counts and negative controls.
 ---

@@ -10,8 +10,8 @@ from .models import Post
 
 @admin.register(Post)
 class PostAdmin(ModelAdmin):
-    list_display = ["title", "status_badge", "published_at", "upvotes", "reading_time_display"]
-    list_filter = ["status"]
+    list_display = ["title", "status_badge", "is_research_note", "published_at", "upvotes", "reading_time_display"]
+    list_filter = ["status", "is_research_note"]
     search_fields = ["title", "excerpt", "body"]
     prepopulated_fields = {"slug": ("title",)}
     date_hierarchy = "published_at"
@@ -19,7 +19,7 @@ class PostAdmin(ModelAdmin):
     actions = ["publish_selected", "unpublish_selected"]
     list_per_page = 25
     fieldsets = [
-        ("Post", {"fields": ["title", "slug", "excerpt", "body"]}),
+        ("Post", {"fields": ["title", "slug", "is_research_note", "excerpt", "body"]}),
         ("Thumbnail (optional)", {"fields": ["cover_image", "cover_alt"]}),
         ("Publishing", {"fields": ["status", "published_at", "upvotes"]}),
         ("History", {"fields": ["created_at", "updated_at"], "classes": ["collapse"]}),

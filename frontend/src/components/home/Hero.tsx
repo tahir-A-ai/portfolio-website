@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ArrowRight, Download } from "@/components/ui/Icons";
+import { ArrowRight } from "@/components/ui/Icons";
 import { site } from "@/lib/content";
 
 import styles from "./Hero.module.css";
@@ -26,9 +26,9 @@ export function Hero() {
           <Link href="/hire" className="btn btn-silver">
             Hire me for a project <ArrowRight size={16} />
           </Link>
-          <a href={site.academicCvUrl} className="btn btn-glass" download>
-            Academic CV <Download size={16} />
-          </a>
+          <Link href="/research" className="btn btn-glass">
+            Research profile
+          </Link>
         </div>
         <div className={`${styles.footer} blur-in`} style={{ animationDelay: "1.4s" }}>
           <span className="muted">Move your cursor over the metal.</span>

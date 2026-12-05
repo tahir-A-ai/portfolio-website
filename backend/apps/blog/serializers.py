@@ -12,6 +12,7 @@ class PostListSerializer(serializers.ModelSerializer):
             "slug",
             "title",
             "excerpt",
+            "is_research_note",
             "cover_image",
             "cover_alt",
             "published_at",
@@ -33,7 +34,8 @@ class PostDetailSerializer(PostListSerializer):
         fields = [*PostListSerializer.Meta.fields, "body", "updated_at", "previous", "next"]
 
     def _neighbour(self, post: Post, older: bool) -> dict | None:
-        live = Post.objects.published()
+        # Neighbours stay in the same place: blog posts link to blog posts, notes to notes.
+        live = Post.objects.published().filter(is_research_note=post.is_research_note)
         if older:
             other = live.filter(published_at__lt=post.published_at).order_by("-published_at").first()
         else:

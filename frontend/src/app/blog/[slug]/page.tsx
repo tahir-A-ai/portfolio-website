@@ -39,8 +39,12 @@ function Article({ post }: { post: PostDetail }) {
   return (
     <article className={styles.article}>
       <header className={styles.header}>
-        <Link href="/blog" className={`${styles.back} link-muted blur-in`} style={{ animationDelay: "0.1s" }}>
-          ← All writing
+        <Link
+          href={post.is_research_note ? "/research#notes" : "/blog"}
+          className={`${styles.back} link-muted blur-in`}
+          style={{ animationDelay: "0.1s" }}
+        >
+          {post.is_research_note ? "← Research notes" : "← All writing"}
         </Link>
         <div className={`${styles.meta} blur-in`} style={{ animationDelay: "0.2s" }}>
           <time dateTime={post.published_at}>{formatFullDate(post.published_at)}</time>

@@ -54,6 +54,20 @@ class PostApiTests(APITestCase):
         self.assertEqual(data["count"], 2)
         self.assertIsNotNone(data["next"])
 
+    def test_research_notes_are_listed_separately(self):
+        note = make_post(title="A note", is_research_note=True)
+        blog = [p["slug"] for p in self.client.get(reverse("blog:post-list")).json()["results"]]
+        self.assertNotIn(note.slug, blog)
+        notes = self.client.get(reverse("blog:post-list"), {"research": "true"}).json()["results"]
+        self.assertEqual([p["slug"] for p in notes], [note.slug])
+        everything = self.client.get(reverse("blog:post-list"), {"research": "all"}).json()
+        self.assertEqual(everything["count"], 3)
+
+    def test_neighbours_stay_in_the_same_section(self):
+        make_post(title="Newer note", is_research_note=True)
+        data = self.client.get(reverse("blog:post-detail", args=[self.older.slug])).json()
+        self.assertEqual(data["next"]["slug"], self.live.slug)
+
     def test_detail_includes_body_and_neighbours(self):
         response = self.client.get(reverse("blog:post-detail", args=[self.live.slug]))
         self.assertEqual(response.status_code, 200)

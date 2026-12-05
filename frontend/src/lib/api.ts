@@ -38,6 +38,13 @@ export async function getPostsPage(page = 1, pageSize = 9): Promise<Paginated<Po
   return (await getJson<Paginated<PostSummary>>(`/api/posts/?page=${page}&page_size=${pageSize}`)) ?? EMPTY_PAGE;
 }
 
+export async function getResearchNotes(): Promise<Paginated<PostSummary>> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("posts");
+  return (await getJson<Paginated<PostSummary>>(`/api/posts/?research=true&page_size=50`)) ?? EMPTY_PAGE;
+}
+
 export async function getPost(slug: string): Promise<PostDetail | null> {
   "use cache";
   cacheLife("minutes");
@@ -49,6 +56,7 @@ export async function getAllPostSlugs(): Promise<string[]> {
   "use cache";
   cacheLife("minutes");
   cacheTag("posts");
-  const page = await getJson<Paginated<PostSummary>>(`/api/posts/?page_size=50`);
+  // Blog posts and research notes share the /blog/<slug> page.
+  const page = await getJson<Paginated<PostSummary>>(`/api/posts/?research=all&page_size=50`);
   return page?.results.map((post) => post.slug) ?? [];
 }
