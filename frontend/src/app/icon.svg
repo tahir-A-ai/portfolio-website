@@ -1,12 +1,24 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="orb" cx="0.32" cy="0.28" r="0.85">
+    <!-- Silver ring: SVG has no conic gradient, so a diagonal sweep stands in for it. -->
+    <linearGradient id="ring" x1="0.15" y1="0" x2="0.85" y2="1">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.55" stop-color="#8d97ab"/>
-      <stop offset="1" stop-color="#1c2338"/>
+      <stop offset="0.3" stop-color="#5e6a84"/>
+      <stop offset="0.55" stop-color="#c3ccdb"/>
+      <stop offset="0.8" stop-color="#2a3248"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <radialGradient id="disc" cx="0.4" cy="0.3" r="0.8">
+      <stop offset="0" stop-color="#121b33"/>
+      <stop offset="1" stop-color="#070c18"/>
     </radialGradient>
+    <linearGradient id="chrome" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.6" stop-color="#c3ccdb"/>
+      <stop offset="1" stop-color="#8d97ab"/>
+    </linearGradient>
   </defs>
   <rect width="64" height="64" rx="16" fill="#04070f"/>
-  <circle cx="32" cy="32" r="22" fill="url(#orb)"/>
-  <text x="32" y="38.5" text-anchor="middle" font-family="Arial Black, Arial, sans-serif" font-size="17" font-weight="900" fill="#04070f" letter-spacing="-1">TA</text>
+  <circle cx="32" cy="32" r="26" fill="url(#disc)" stroke="url(#ring)" stroke-width="3"/>
+  <text x="32" y="39" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" letter-spacing="-1.5" fill="url(#chrome)">TA</text>
 </svg>

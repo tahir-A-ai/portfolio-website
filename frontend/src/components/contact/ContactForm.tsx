@@ -4,7 +4,7 @@ import { useId, useState, type ChangeEvent, type FormEvent } from "react";
 
 import { ArrowRight, Check, Spinner } from "@/components/ui/Icons";
 import { sendContactMessage } from "@/lib/api-client";
-import type { FieldErrors } from "@/lib/types";
+import type { ContactTopic, FieldErrors } from "@/lib/types";
 
 import styles from "./ContactForm.module.css";
 
@@ -13,6 +13,12 @@ type Values = Record<Field, string>;
 type Status = "idle" | "sending" | "sent" | "error";
 
 const EMPTY: Values = { name: "", email: "", message: "" };
+
+const TOPICS: { value: ContactTopic; label: string; placeholder: string }[] = [
+  { value: "project", label: "A project", placeholder: "What would you like built, and roughly when?" },
+  { value: "research", label: "Research or study", placeholder: "Your lab, programme or scholarship, and what you'd like to discuss…" },
+  { value: "other", label: "Something else", placeholder: "A role, a question, or just hello…" },
+];
 const MESSAGE_MAX = 5000;
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -33,6 +39,7 @@ function firstError(value: string[] | string | undefined): string | undefined {
 export function ContactForm() {
   const id = useId();
   const [values, setValues] = useState<Values>(EMPTY);
+  const [topic, setTopic] = useState<ContactTopic>("project");
   const [honeypot, setHoneypot] = useState("");
   const [errors, setErrors] = useState<Partial<Record<Field, string>>>({});
   const [status, setStatus] = useState<Status>("idle");
@@ -56,7 +63,7 @@ export function ContactForm() {
     }
 
     setStatus("sending");
-    const result = await sendContactMessage({ ...values, website: honeypot });
+    const result = await sendContactMessage({ ...values, topic, website: honeypot });
     if (result.ok) {
       setStatus("sent");
       setValues(EMPTY);
@@ -100,6 +107,24 @@ export function ContactForm() {
 
   return (
     <form className={styles.form} onSubmit={handleSubmit} noValidate aria-describedby={formError ? `${id}-form-error` : undefined}>
+      <fieldset className={styles.topics}>
+        <legend>What&apos;s this about?</legend>
+        <div className={styles.topicOptions}>
+          {TOPICS.map((option) => (
+            <label key={option.value} className={styles.topic}>
+              <input
+                type="radio"
+                name="topic"
+                value={option.value}
+                checked={topic === option.value}
+                onChange={() => setTopic(option.value)}
+              />
+              <span>{option.label}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
+
       <div className={styles.row}>
         <div className={styles.field}>
           <label htmlFor={`${id}-name`}>Name</label>
@@ -154,7 +179,7 @@ export function ContactForm() {
           aria-invalid={Boolean(errors.message)}
           aria-describedby={`${id}-message-count${errors.message ? ` ${id}-message-error` : ""}`}
           maxLength={MESSAGE_MAX}
-          placeholder="A project, a role, or just a question…"
+          placeholder={TOPICS.find((option) => option.value === topic)?.placeholder}
           required
         />
         <div className={styles.fieldFooter}>

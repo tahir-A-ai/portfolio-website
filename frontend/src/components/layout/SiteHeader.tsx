@@ -33,7 +33,9 @@ export function SiteHeader() {
     <header className={`${styles.header} blur-in`} style={{ animationDelay: isHome ? "1.2s" : "0.1s" }}>
       <nav aria-label="Primary" className={styles.nav}>
         <Link href="/" className={styles.brand} aria-label="Tahir Ali, home">
-          <span className={styles.orb} aria-hidden="true" />
+          <span className={styles.mark} aria-hidden="true">
+            <span className={`${styles.markInitials} chrome`}>TA</span>
+          </span>
           Tahir Ali
         </Link>
 

@@ -1,4 +1,4 @@
-import type { ContactPayload, FieldErrors, Paginated, PostKind, PostSummary, Project } from "./types";
+import type { ContactPayload, FieldErrors, Paginated, PostSummary, Project } from "./types";
 
 /** Browser-side calls to the Django API (CORS-enabled). */
 
@@ -18,9 +18,18 @@ export function fetchProject(slug: string, signal?: AbortSignal) {
   return getJson<Project>(`/api/projects/${encodeURIComponent(slug)}/`, signal);
 }
 
-export function fetchPostsPage(page: number, kind: PostKind | "all", signal?: AbortSignal) {
-  const kindParam = kind === "all" ? "" : `&kind=${kind}`;
-  return getJson<Paginated<PostSummary>>(`/api/posts/?page=${page}&page_size=9${kindParam}`, signal);
+export function fetchPostsPage(page: number, signal?: AbortSignal) {
+  return getJson<Paginated<PostSummary>>(`/api/posts/?page=${page}&page_size=9`, signal);
+}
+
+/** Read, add or take back an upvote. Resolves to the post's current count. */
+export async function sendUpvote(slug: string, method: "GET" | "POST" | "DELETE"): Promise<number> {
+  const res = await fetch(`${PUBLIC_API_URL}/api/posts/${encodeURIComponent(slug)}/upvote/`, {
+    method,
+    headers: { Accept: "application/json" },
+  });
+  if (!res.ok) throw new Error(`Request failed (${res.status})`);
+  return ((await res.json()) as { upvotes: number }).upvotes;
 }
 
 export type ContactResult = { ok: true } | { ok: false; status: number; errors: FieldErrors };

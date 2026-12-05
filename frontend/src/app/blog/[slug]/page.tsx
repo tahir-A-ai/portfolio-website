@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { Markdown } from "@/components/blog/Markdown";
+import { UpvoteButton } from "@/components/blog/UpvoteButton";
 import { getAllPostSlugs, getPost } from "@/lib/api";
 import { formatFullDate } from "@/lib/format";
 import type { PostDetail } from "@/lib/types";
@@ -29,6 +30,11 @@ export async function generateMetadata(props: PageProps<"/blog/[slug]">): Promis
   return post ? { title: post.title, description: post.excerpt } : { title: "Post not found" };
 }
 
+/** Ask Cloudinary for a width that suits the article column instead of the full upload. */
+function coverUrl(src: string): string {
+  return src.includes("/image/upload/") ? src.replace("/image/upload/", "/image/upload/c_limit,w_1640,f_auto,q_auto/") : src;
+}
+
 function Article({ post }: { post: PostDetail }) {
   return (
     <article className={styles.article}>
@@ -37,8 +43,6 @@ function Article({ post }: { post: PostDetail }) {
           ← All writing
         </Link>
         <div className={`${styles.meta} blur-in`} style={{ animationDelay: "0.2s" }}>
-          <span className={styles.kind}>{post.kind_label}</span>
-          <span aria-hidden="true">·</span>
           <time dateTime={post.published_at}>{formatFullDate(post.published_at)}</time>
           <span aria-hidden="true">·</span>
           <span>{post.reading_time} min read</span>
@@ -53,14 +57,16 @@ function Article({ post }: { post: PostDetail }) {
 
       {post.cover_image && (
         <figure className={`${styles.cover} rise-in`} style={{ animationDelay: "0.55s" }}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- media is served by the Django backend */}
-          <img src={post.cover_image} alt={post.cover_alt} />
+          {/* eslint-disable-next-line @next/next/no-img-element -- media is served by the Django backend / Cloudinary */}
+          <img src={coverUrl(post.cover_image)} alt={post.cover_alt} />
         </figure>
       )}
 
       <div className={`${styles.body} rise-in`} style={{ animationDelay: "0.6s" }}>
         <Markdown source={post.body} />
       </div>
+
+      <UpvoteButton slug={post.slug} />
 
       {(post.previous || post.next) && (
         <nav className={styles.pager} aria-label="More posts">

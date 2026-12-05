@@ -1,5 +1,7 @@
 from datetime import timedelta
 
+from django.core.cache import cache
+
 from django.urls import reverse
 from django.utils import timezone
 from rest_framework.test import APITestCase
@@ -52,19 +54,12 @@ class PostApiTests(APITestCase):
         self.assertEqual(data["count"], 2)
         self.assertIsNotNone(data["next"])
 
-    def test_filter_by_kind(self):
-        note = make_post(title="A note", kind=Post.Kind.NOTE)
-        response = self.client.get(reverse("blog:post-list"), {"kind": "note"})
-        self.assertEqual([p["slug"] for p in response.json()["results"]], [note.slug])
-        unknown = self.client.get(reverse("blog:post-list"), {"kind": "nonsense"})
-        self.assertEqual(unknown.json()["count"], 3)
-
     def test_detail_includes_body_and_neighbours(self):
         response = self.client.get(reverse("blog:post-detail", args=[self.live.slug]))
         self.assertEqual(response.status_code, 200)
         data = response.json()
         self.assertIn("body", data)
-        self.assertEqual(data["kind_label"], "Essay")
+        self.assertNotIn("kind", data)
         self.assertEqual(data["previous"]["slug"], self.older.slug)
         self.assertIsNone(data["next"])
 
@@ -76,3 +71,38 @@ class PostApiTests(APITestCase):
     def test_api_is_read_only(self):
         response = self.client.post(reverse("blog:post-list"), {"title": "x"}, format="json")
         self.assertEqual(response.status_code, 405)
+
+
+class PostUpvoteTests(APITestCase):
+    def setUp(self):
+        cache.clear()  # throttle counts live in the cache
+        self.post = make_post(title="Votable")
+        self.url = reverse("blog:post-upvote", args=[self.post.slug])
+
+    def test_upvote_and_take_back(self):
+        self.assertEqual(self.client.get(self.url).json(), {"upvotes": 0})
+        self.assertEqual(self.client.post(self.url).json(), {"upvotes": 1})
+        self.assertEqual(self.client.delete(self.url).json(), {"upvotes": 0})
+
+    def test_count_never_goes_below_zero(self):
+        self.assertEqual(self.client.delete(self.url).json(), {"upvotes": 0})
+
+    def test_hidden_posts_cannot_be_upvoted(self):
+        draft = make_post(title="Draft", status=Post.Status.DRAFT)
+        response = self.client.post(reverse("blog:post-upvote", args=[draft.slug]))
+        self.assertEqual(response.status_code, 404)
+
+    def test_votes_are_rate_limited(self):
+        from rest_framework.settings import api_settings
+        from rest_framework.throttling import ScopedRateThrottle
+
+        rates = {**api_settings.DEFAULT_THROTTLE_RATES, "upvote": "2/hour"}
+        original = ScopedRateThrottle.THROTTLE_RATES
+        ScopedRateThrottle.THROTTLE_RATES = rates
+        try:
+            self.client.post(self.url)
+            self.client.post(self.url)
+            self.assertEqual(self.client.post(self.url).status_code, 429)
+            self.assertEqual(self.client.get(self.url).status_code, 200)
+        finally:
+            ScopedRateThrottle.THROTTLE_RATES = original

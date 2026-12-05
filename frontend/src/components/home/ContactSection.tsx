@@ -14,7 +14,7 @@ export function ContactSection() {
         <h2 id="contact-title" className={`${styles.title} chrome`}>
           Let&apos;s build something.
         </h2>
-        <p className={styles.lead}>Have a project, a role or a question? Send a message, or reach me directly.</p>
+        <p className={styles.lead}>Hiring for a project, or reaching out about research or study? Send a message, or reach me directly.</p>
       </Reveal>
 
       <Reveal>
@@ -52,9 +52,15 @@ export function ContactSection() {
                   <Download size={14} />
                 </a>
               </li>
+              <li>
+                <a href={site.academicCvUrl} download>
+                  <span>Academic CV (PDF)</span>
+                  <Download size={14} />
+                </a>
+              </li>
             </ul>
             <span className="muted" style={{ fontSize: 13, marginTop: "auto" }}>
-              {site.location} · PKT (UTC+5)
+              {site.location} · {site.timezone}
             </span>
           </aside>
         </SpotlightPanel>

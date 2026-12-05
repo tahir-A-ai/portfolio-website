@@ -10,6 +10,10 @@ export const site = {
   github: "https://github.com/tahir-A-ai",
   linkedin: "https://www.linkedin.com/in/tahir-ali-73319621a/",
   resumeUrl: "/resume/Tahir-Ali-Resume.pdf",
+  academicCvUrl: "/resume/Tahir-Ali-Academic-CV.pdf",
+  timezone: "PKT (UTC+5)",
+  /** Shown as a pill in About. Keep it short: what you're open to right now. */
+  availability: "Open to freelance projects and MS/PhD opportunities",
 };
 
 export const navLinks = [

@@ -109,6 +109,7 @@ REST_FRAMEWORK = {
     "DEFAULT_PARSER_CLASSES": ["rest_framework.parsers.JSONParser"],
     "DEFAULT_THROTTLE_RATES": {
         "contact": env("CONTACT_THROTTLE_RATE", default="5/hour"),
+        "upvote": env("UPVOTE_THROTTLE_RATE", default="30/hour"),
     },
     "UNAUTHENTICATED_USER": None,
 }

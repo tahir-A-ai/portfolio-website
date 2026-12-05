@@ -8,7 +8,7 @@ import styles from "./blog.module.css";
 
 export const metadata: Metadata = {
   title: "Writing",
-  description: "Notes and essays on AI agents, efficient inference and evaluation.",
+  description: "Short takes on new AI models, security issues and other tech news.",
 };
 
 export default async function BlogIndexPage() {
@@ -21,10 +21,10 @@ export default async function BlogIndexPage() {
           Writing
         </span>
         <h1 className={`${styles.title} chrome focus-in`} style={{ animationDelay: "0.3s" }}>
-          Notes from the work
+          Thinking out loud
         </h1>
         <p className={`${styles.lead} focus-in`} style={{ animationDelay: "0.45s" }}>
-          Essays and working notes on AI agents, efficient inference and how we evaluate autonomous systems.
+          Short takes on new AI models, security issues and other tech news, written once I&apos;ve read up on them.
         </p>
       </header>
       <Reveal>

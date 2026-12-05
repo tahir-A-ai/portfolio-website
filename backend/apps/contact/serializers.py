@@ -9,7 +9,7 @@ class ContactMessageSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = ContactMessage
-        fields = ["name", "email", "message", "website"]
+        fields = ["topic", "name", "email", "message", "website"]
         extra_kwargs = {
             "name": {"min_length": 2, "max_length": 120},
             "message": {"min_length": 10, "max_length": 5000},

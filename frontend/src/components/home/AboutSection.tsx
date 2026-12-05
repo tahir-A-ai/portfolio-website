@@ -31,9 +31,18 @@ export function AboutSection() {
             <Reveal as="p" className={styles.interests} delay={300}>
               {about.interests}
             </Reveal>
+            <Reveal delay={350}>
+              <span className={`pill ${styles.availability}`}>
+                <span className="status-dot" aria-hidden="true" />
+                {site.availability}
+              </span>
+            </Reveal>
             <Reveal className={styles.actions} delay={400}>
               <a className="btn btn-silver btn-md" href={site.resumeUrl} download>
                 Résumé <Download size={14} />
+              </a>
+              <a className="btn btn-glass btn-md" href={site.academicCvUrl} download>
+                Academic CV <Download size={14} />
               </a>
               <a className="btn btn-glass btn-md" href={site.linkedin} target="_blank" rel="noopener noreferrer">
                 LinkedIn ↗

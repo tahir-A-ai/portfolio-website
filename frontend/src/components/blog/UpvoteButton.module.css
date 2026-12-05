@@ -1,0 +1,97 @@
+.wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+  max-width: 720px;
+  margin-top: 56px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+}
+
+.prompt {
+  margin: 0;
+  font-size: 16px;
+  color: var(--text-soft);
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding: 0 8px 0 18px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--glass);
+  color: var(--text);
+  font: inherit;
+  font-size: 15px;
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--ease-out),
+    border-color 0.35s,
+    color 0.35s;
+}
+
+.button:hover {
+  border-color: rgba(220, 230, 250, 0.3);
+  background: var(--glass-strong);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 3px;
+}
+
+.button[aria-pressed="true"] {
+  background: var(--silver-btn);
+  border-color: transparent;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.button:disabled {
+  cursor: progress;
+}
+
+.icon {
+  fill: currentColor;
+  transition: transform 0.5s var(--ease-out);
+}
+
+/* The one moment of motion: the arrow lifts when an upvote lands. */
+.button[aria-pressed="true"] .icon {
+  transform: translateY(-2px);
+}
+
+.count {
+  min-width: 30px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(140, 165, 215, 0.14);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+.button[aria-pressed="true"] .count {
+  background: rgba(10, 16, 32, 0.12);
+}
+
+.error {
+  flex-basis: 100%;
+  font-size: 14px;
+  color: #f2b8b5;
+}
+
+.error:empty {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .icon {
+    transition: none;
+  }
+}

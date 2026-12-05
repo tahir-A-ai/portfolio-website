@@ -15,6 +15,10 @@ frontend/.next/
 # Local source materials (unused by the site)
 Context/
 
+# Claude Code skills (installed locally via `npx skills`)
+.claude/skills/
+skills-lock.json
+
 # Editors & OS
 .vscode/
 .idea/

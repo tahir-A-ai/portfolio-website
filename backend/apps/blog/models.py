@@ -20,11 +20,6 @@ class Post(models.Model):
         DRAFT = "draft", "Draft"
         PUBLISHED = "published", "Published"
 
-    class Kind(models.TextChoices):
-        ESSAY = "essay", "Essay"
-        NOTE = "note", "Note"
-        UPDATE = "update", "Update"
-
     title = models.CharField(max_length=200)
     slug = models.SlugField(
         max_length=220,
@@ -32,7 +27,6 @@ class Post(models.Model):
         blank=True,
         help_text="Used in the post's address. Leave blank to generate it from the title.",
     )
-    kind = models.CharField(max_length=10, choices=Kind.choices, default=Kind.ESSAY)
     excerpt = models.CharField(
         max_length=300,
         help_text="One or two sentences shown in post lists.",
@@ -41,6 +35,7 @@ class Post(models.Model):
     cover_image = models.ImageField(upload_to="blog/covers/%Y/%m/", blank=True)
     cover_alt = models.CharField("cover image description", max_length=200, blank=True)
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.DRAFT, db_index=True)
+    upvotes = models.PositiveIntegerField(default=0, help_text="Upvotes from readers.")
     published_at = models.DateTimeField(
         default=timezone.now,
         help_text="Published posts with a future date stay hidden until then.",

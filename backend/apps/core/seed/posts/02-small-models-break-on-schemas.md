@@ -1,7 +1,6 @@
 ---
 title: Small models break on schemas before they break on speed
 slug: small-models-break-on-schemas-before-speed
-kind: note
 published_at: 2026-10-22T10:00:00+05:00
 excerpt: Qwen3 1.7B, 4B and 8B on a CPU and a T4, and why JSON schema complexity decided which one we used.
 ---

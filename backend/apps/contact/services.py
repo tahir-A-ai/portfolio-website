@@ -13,7 +13,7 @@ def notify_new_message(msg: ContactMessage) -> bool:
     if not settings.CONTACT_EMAIL_ENABLED:
         return False
     email = EmailMessage(
-        subject=f"Portfolio: new message from {msg.name}",
+        subject=f"Portfolio ({msg.get_topic_display()}): new message from {msg.name}",
         body=f"{msg.message}\n\n— {msg.name} <{msg.email}>",
         from_email=settings.DEFAULT_FROM_EMAIL,
         to=[settings.CONTACT_NOTIFY_EMAIL],

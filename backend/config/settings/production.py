@@ -23,9 +23,17 @@ SECURE_HSTS_INCLUDE_SUBDOMAINS = True
 SECURE_CONTENT_TYPE_NOSNIFF = True
 X_FRAME_OPTIONS = "DENY"
 
+# Uploaded media (blog thumbnails) goes to Cloudinary when CLOUDINARY_URL is set: Render's
+# disk is wiped on every deploy, so files saved there would disappear.
+_MEDIA_STORAGE = (
+    "cloudinary_storage.storage.MediaCloudinaryStorage"
+    if env("CLOUDINARY_URL", default="")
+    else "django.core.files.storage.FileSystemStorage"
+)
+
 # Serve compressed static files via WhiteNoise and keep database connections open across requests.
 STORAGES = {
-    "default": {"BACKEND": "django.core.files.storage.FileSystemStorage"},
+    "default": {"BACKEND": _MEDIA_STORAGE},
     "staticfiles": {"BACKEND": "whitenoise.storage.CompressedManifestStaticFilesStorage"},
 }
 DATABASES = {

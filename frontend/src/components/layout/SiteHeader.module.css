@@ -33,11 +33,33 @@
   white-space: nowrap;
 }
 
-.orb {
-  width: 14px;
-  height: 14px;
+/* A small copy of the About portrait: silver ring, dark disc, chrome initials. */
+.mark {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, #ffffff, #8d97ab 60%, #2a3248);
+  background: conic-gradient(from 0deg, #ffffff, #5e6a84 25%, #c3ccdb 50%, #2a3248 75%, #ffffff);
+}
+
+.mark::before {
+  content: "";
+  position: absolute;
+  inset: 1.5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 40% 30%, #121b33, #070c18);
+}
+
+.markInitials {
+  position: relative;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: -0.05em;
+  line-height: 1;
 }
 
 .links {

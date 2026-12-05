@@ -7,11 +7,11 @@ from .models import ContactMessage
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(ModelAdmin):
-    list_display = ["name", "email", "preview", "created_at", "read_badge"]
-    list_filter = ["is_read", "created_at"]
+    list_display = ["name", "email", "topic", "preview", "created_at", "read_badge"]
+    list_filter = ["is_read", "topic", "created_at"]
     search_fields = ["name", "email", "message"]
-    readonly_fields = ["name", "email", "message", "ip_address", "user_agent", "created_at"]
-    fields = ["name", "email", "message", "is_read", "created_at", "ip_address", "user_agent"]
+    readonly_fields = ["topic", "name", "email", "message", "ip_address", "user_agent", "created_at"]
+    fields = ["topic", "name", "email", "message", "is_read", "created_at", "ip_address", "user_agent"]
     actions = ["mark_read", "mark_unread"]
     date_hierarchy = "created_at"
 

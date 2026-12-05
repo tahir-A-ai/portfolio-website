@@ -4,7 +4,6 @@ from .models import Post
 
 
 class PostListSerializer(serializers.ModelSerializer):
-    kind_label = serializers.CharField(source="get_kind_display", read_only=True)
     reading_time = serializers.IntegerField(read_only=True)
 
     class Meta:
@@ -12,8 +11,6 @@ class PostListSerializer(serializers.ModelSerializer):
         fields = [
             "slug",
             "title",
-            "kind",
-            "kind_label",
             "excerpt",
             "cover_image",
             "cover_alt",

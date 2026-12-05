@@ -5,13 +5,9 @@ export type Paginated<T> = {
   results: T[];
 };
 
-export type PostKind = "essay" | "note" | "update";
-
 export type PostSummary = {
   slug: string;
   title: string;
-  kind: PostKind;
-  kind_label: string;
   excerpt: string;
   cover_image: string | null;
   cover_alt: string;
@@ -44,7 +40,10 @@ export type Project = {
   is_featured: boolean;
 };
 
+export type ContactTopic = "project" | "research" | "other";
+
 export type ContactPayload = {
+  topic: ContactTopic;
   name: string;
   email: string;
   message: string;

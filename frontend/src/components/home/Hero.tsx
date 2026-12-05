@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { ArrowRight } from "@/components/ui/Icons";
+import { ArrowRight, Download } from "@/components/ui/Icons";
 import { site } from "@/lib/content";
 
 import styles from "./Hero.module.css";
@@ -20,15 +20,15 @@ export function Hero() {
           {site.name}
         </h1>
         <p className={`${styles.tagline} focus-in`} style={{ animationDelay: "0.85s" }}>
-          {site.tagline} Based in {site.location}.
+          {site.tagline}
         </p>
         <div className={`${styles.actions} blur-in`} style={{ animationDelay: "1s" }}>
-          <Link href="/#work" className="btn btn-silver">
-            Explore work <ArrowRight size={16} />
+          <Link href="/#contact" className="btn btn-silver">
+            Hire me for a project <ArrowRight size={16} />
           </Link>
-          <Link href="/#contact" className="btn btn-glass">
-            Get in touch
-          </Link>
+          <a href={site.academicCvUrl} className="btn btn-glass" download>
+            Academic CV <Download size={16} />
+          </a>
         </div>
         <div className={`${styles.footer} blur-in`} style={{ animationDelay: "1.4s" }}>
           <span className="muted">Move your cursor over the metal.</span>

@@ -82,7 +82,6 @@ class Command(BaseCommand):
                 slug=slug,
                 defaults={
                     "title": meta["title"],
-                    "kind": meta["kind"],
                     "excerpt": meta["excerpt"],
                     "body": meta["body"],
                     "status": Post.Status.PUBLISHED,

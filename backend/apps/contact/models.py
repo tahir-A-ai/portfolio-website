@@ -2,6 +2,12 @@ from django.db import models
 
 
 class ContactMessage(models.Model):
+    class Topic(models.TextChoices):
+        PROJECT = "project", "A project"
+        RESEARCH = "research", "Research or study"
+        OTHER = "other", "Something else"
+
+    topic = models.CharField(max_length=10, choices=Topic.choices, default=Topic.OTHER, db_index=True)
     name = models.CharField(max_length=120)
     email = models.EmailField()
     message = models.TextField()

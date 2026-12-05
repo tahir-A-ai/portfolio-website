@@ -10,18 +10,18 @@ from .models import Post
 
 @admin.register(Post)
 class PostAdmin(ModelAdmin):
-    list_display = ["title", "kind_badge", "status_badge", "published_at", "reading_time_display"]
-    list_filter = ["status", "kind"]
+    list_display = ["title", "status_badge", "published_at", "upvotes", "reading_time_display"]
+    list_filter = ["status"]
     search_fields = ["title", "excerpt", "body"]
     prepopulated_fields = {"slug": ("title",)}
     date_hierarchy = "published_at"
-    readonly_fields = ["created_at", "updated_at"]
+    readonly_fields = ["upvotes", "created_at", "updated_at"]
     actions = ["publish_selected", "unpublish_selected"]
     list_per_page = 25
     fieldsets = [
-        ("Post", {"fields": ["title", "slug", "kind", "excerpt", "body"]}),
-        ("Cover image (optional)", {"fields": ["cover_image", "cover_alt"]}),
-        ("Publishing", {"fields": ["status", "published_at"]}),
+        ("Post", {"fields": ["title", "slug", "excerpt", "body"]}),
+        ("Thumbnail (optional)", {"fields": ["cover_image", "cover_alt"]}),
+        ("Publishing", {"fields": ["status", "published_at", "upvotes"]}),
         ("History", {"fields": ["created_at", "updated_at"], "classes": ["collapse"]}),
     ]
     formfield_overrides = {
@@ -31,10 +31,6 @@ class PostAdmin(ModelAdmin):
             )
         },
     }
-
-    @display(description="Kind", label=True)
-    def kind_badge(self, obj: Post) -> str:
-        return obj.get_kind_display()
 
     @display(description="Status", label={"Published": "success", "Draft": "warning", "Scheduled": "info"})
     def status_badge(self, obj: Post) -> str:

@@ -23,6 +23,15 @@ class ContactApiTests(APITestCase):
         self.assertEqual(msg.email, "ada@example.com")
         self.assertEqual(msg.user_agent, "pytest")
         self.assertFalse(msg.is_read)
+        self.assertEqual(msg.topic, ContactMessage.Topic.OTHER)  # default when the form sends none
+
+    def test_topic_is_saved_and_validated(self):
+        response = self.client.post(self.url, {**VALID, "topic": "research"}, format="json")
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(ContactMessage.objects.get().topic, "research")
+        bad = self.client.post(self.url, {**VALID, "topic": "spam"}, format="json")
+        self.assertEqual(bad.status_code, 400)
+        self.assertIn("topic", bad.json())
 
     def test_validation_errors(self):
         response = self.client.post(self.url, {"name": "A", "email": "nope", "message": "short"}, format="json")
@@ -46,8 +55,9 @@ class ContactApiTests(APITestCase):
         EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend",
     )
     def test_notification_email_when_enabled(self):
-        self.client.post(self.url, VALID, format="json")
+        self.client.post(self.url, {**VALID, "topic": "project"}, format="json")
         self.assertEqual(len(mail.outbox), 1)
+        self.assertIn("(A project)", mail.outbox[0].subject)
         self.assertEqual(mail.outbox[0].to, ["owner@example.com"])
         self.assertEqual(mail.outbox[0].reply_to, ["ada@example.com"])
 
