@@ -6,8 +6,8 @@
 import type { ProjectIllustration } from "./types";
 
 export const hire = {
-  title: "Hire me for your next AI project",
-  lead: "I build AI chatbots, agents and the backends behind them for businesses in Pakistan and abroad. Clear scope, weekly progress, and a clean handover.",
+  title: "Hire me for your next project",
+  lead: "I build full-stack web apps for businesses in Pakistan and abroad: the interface, the backend and, where it helps, the AI. Clear scope, weekly progress, and a clean handover.",
   /** A calendar link (e.g. Calendly or Cal.com). Leave empty to hide the "Book a call" button. */
   bookingUrl: "",
 };
@@ -19,6 +19,11 @@ export type Service = {
 };
 
 export const services: Service[] = [
+  {
+    title: "Full-stack web apps",
+    description: "A complete product from database to interface: React or Next.js on the front, Django or FastAPI behind it, with login, payments and deployment.",
+    examples: "MVPs, SaaS products, dashboards, client portals",
+  },
   {
     title: "AI chatbot over your documents",
     description: "An assistant that answers questions from your own policies, manuals or knowledge base, and says so when it doesn't know.",
@@ -38,6 +43,11 @@ export const services: Service[] = [
     title: "Backends and APIs",
     description: "Django or FastAPI services with authentication, roles, payments and tests, designed to be easy for the next developer to pick up.",
     examples: "REST APIs, admin panels, Stripe and PayPal, integrations",
+  },
+  {
+    title: "Frontends and interfaces",
+    description: "Fast, responsive React and Next.js interfaces, built from your design or shaped with you, and wired to your existing backend.",
+    examples: "Landing pages, dashboards, redesigns, admin tools",
   },
 ];
 

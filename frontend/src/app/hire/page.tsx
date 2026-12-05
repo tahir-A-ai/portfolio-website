@@ -18,7 +18,7 @@ import styles from "./hire.module.css";
 export const metadata: Metadata = {
   title: "Hire me",
   description:
-    "AI chatbots, agents and backends for businesses in Pakistan and abroad.",
+    "Full-stack web apps, backends, frontends and AI features for businesses in Pakistan and abroad.",
 };
 
 function Actions() {

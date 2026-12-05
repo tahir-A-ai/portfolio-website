@@ -112,19 +112,29 @@
   background-color: var(--glass-strong);
 }
 
+/* The short area name carries the display face; the question reads as calm body text. */
 .interest h3 {
   margin: 0;
-  font-size: 15px;
+  font-family: var(--font-display);
+  font-size: clamp(22px, 2vw, 26px);
   font-weight: 500;
-  color: var(--text-muted);
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+  background: var(--silver-grad);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .interest p {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 20px;
-  line-height: 1.4;
-  letter-spacing: -0.02em;
+  font-size: 16.5px;
+  line-height: 1.65;
+  color: var(--text-soft);
+  transition: color 0.4s;
+}
+
+.interest:hover p {
   color: var(--text);
 }
 
