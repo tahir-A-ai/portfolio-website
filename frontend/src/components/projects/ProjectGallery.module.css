@@ -4,6 +4,13 @@
   gap: 20px;
 }
 
+/* Cards sit inside one or two wrappers (reveal + card container); each layer fills
+   its grid row so cards side by side always end at the same line. */
+.grid > *,
+.grid > * > * {
+  height: 100%;
+}
+
 .fresh {
   animation: fadeup 0.8s var(--ease-out) both;
 }
