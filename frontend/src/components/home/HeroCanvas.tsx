@@ -102,26 +102,35 @@ function startRenderer(canvas: HTMLCanvasElement): Cleanup | null {
     g.drawArrays(g.TRIANGLES, 0, 3);
   };
 
-  // Adaptive quality: if frames average > 28 ms, render fewer pixels.
+  // Adaptive quality, in both directions: render fewer pixels while frames are slow,
+  // and climb back to full quality once they're fast again. Gaps over 100 ms are
+  // pauses (a covered window, a busy tab, the browser throttling), not slow
+  // rendering, so they're ignored instead of lowering quality for good.
+  const maxScale = scale;
   let lastFrame = 0;
-  let slowSum = 0;
-  let slowCount = 0;
+  let frameSum = 0;
+  let frameCount = 0;
   const loop = (now: number) => {
     raf = requestAnimationFrame(loop);
     if (!visible || document.hidden) {
       lastFrame = 0;
       return;
     }
-    if (lastFrame) {
-      slowSum += now - lastFrame;
-      slowCount += 1;
-      if (slowCount === 45) {
-        if (slowSum / slowCount > 28 && scale > MIN_SCALE) {
+    const gap = lastFrame ? now - lastFrame : 0;
+    if (gap > 0 && gap < 100) {
+      frameSum += gap;
+      frameCount += 1;
+      if (frameCount === 45) {
+        const average = frameSum / frameCount;
+        if (average > 28 && scale > MIN_SCALE) {
           scale = Math.max(MIN_SCALE, scale * 0.75);
           resize();
+        } else if (average < 20 && scale < maxScale) {
+          scale = Math.min(maxScale, scale / 0.85);
+          resize();
         }
-        slowSum = 0;
-        slowCount = 0;
+        frameSum = 0;
+        frameCount = 0;
       }
     }
     lastFrame = now;

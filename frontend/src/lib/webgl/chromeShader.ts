@@ -70,7 +70,9 @@ void main() {
     col *= .82 + .18 * n.y;
   }
   col *= 1. - .28 * dot(bu, bu);
-  float g = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)) + uTime * 7.) * 43758.5453);
+  // Film grain. The time term is kept small (it wraps every ~9 s) so sin() stays
+  // precise; a growing value turns the grain into streaks after a few minutes.
+  float g = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233)) + mod(uTime, 9.) * 7.) * 43758.5453);
   col += (g - .5) * .035;
   gl_FragColor = vec4(pow(max(col, 0.), vec3(.92)), 1.);
 }
