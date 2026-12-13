@@ -75,15 +75,15 @@ export const caseStudies: CaseStudy[] = [
     repoUrl: "https://github.com/tahir-A-ai",
   },
   {
-    title: "Booking local services in Roman Urdu",
+    title: "One platform for finding local services",
     illustration: "radar",
     problem:
-      "Many customers in Pakistan write requests in Roman Urdu, which forms and keyword search handle badly.",
+      "Finding a reliable plumber, electrician or other local service provider is hard, and providers struggle to reach the customers who need them.",
     built:
-      "An agent that understands a request written the way people actually type it, finds matching providers and ranks them by distance.",
+      "A platform that connects customers with service providers: customers describe the job in their own words, including Roman Urdu, and an agent finds matching providers nearby and ranks them by distance.",
     result:
-      "Customers describe what they need in their own words, and every decision the agent makes is recorded in an audit trail. Covered by unit and integration tests.",
-    stack: ["LangGraph", "Gemini 2.0 Flash", "FastAPI", "React"],
+      "Customers get work done quickly and easily, and providers get paid for their work, all in one place. Every decision the agent makes is recorded in an audit trail, covered by unit and integration tests.",
+    stack: ["LangGraph", "Groq (llama-3.3-70b-versatile)", "FastAPI", "React"],
     repoUrl: "https://github.com/tahir-A-ai",
   },
   {

@@ -14,23 +14,23 @@ export const research = {
   orcidUrl: "",
 };
 
-export type Interest = { area: string; question: string };
+export type Interest = { area: string; summary: string };
 
 export const interests: Interest[] = [
   {
     area: "Efficient inference",
-    question:
-      "As a model gets smaller, which parts of an agent break first, and can simpler schemas, constrained decoding or better task decomposition keep small models useful on modest hardware?",
+    summary:
+      "Running language models well on limited hardware: smaller and quantised models, faster inference, and reliable structured output.",
   },
   {
     area: "Multi-agent systems",
-    question:
-      "When do several specialised agents beat a single capable one, and when do they only add cost, latency and new ways to fail?",
+    summary:
+      "How AI agents work together on larger tasks: planning, dividing work, reviewing each other's output and using tools.",
   },
   {
     area: "Agent evaluation",
-    question:
-      "How do we build benchmarks that are hard for the right reasons, with calibrated difficulty, sound grading and no shortcuts an agent can exploit?",
+    summary:
+      "Measuring what AI agents can really do, through well-designed benchmarks, fair grading and careful analysis of how agents fail.",
   },
 ];
 

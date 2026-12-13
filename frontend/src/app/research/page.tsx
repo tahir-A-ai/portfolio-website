@@ -58,14 +58,14 @@ export default async function ResearchPage() {
 
       <section className={styles.block} aria-labelledby="interests-title">
         <Reveal as="h2" id="interests-title" className={styles.blockTitle}>
-          Questions I&apos;m working on
+          Research interests
         </Reveal>
         <div className={styles.interests}>
           {interests.map((interest, index) => (
             <Reveal key={interest.area} delay={index * 90}>
               <SpotlightPanel className={styles.interest}>
                 <h3>{interest.area}</h3>
-                <p>{interest.question}</p>
+                <p>{interest.summary}</p>
               </SpotlightPanel>
             </Reveal>
           ))}

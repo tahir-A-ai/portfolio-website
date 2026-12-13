@@ -229,6 +229,14 @@
   font-size: 14px;
 }
 
+/* Keep the arrow on the same line as "Code on GitHub". */
+.caseFoot a {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
 .stack {
   display: flex;
   flex-wrap: wrap;
