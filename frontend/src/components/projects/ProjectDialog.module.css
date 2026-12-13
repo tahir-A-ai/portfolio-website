@@ -51,6 +51,24 @@
   background: radial-gradient(60% 90% at 50% 100%, rgba(120, 150, 220, 0.22), transparent 70%);
 }
 
+.heroVideo {
+  height: auto;
+  padding: 76px clamp(14px, 3vw, 28px) clamp(14px, 3vw, 28px);
+}
+
+.player {
+  width: 100%;
+}
+
+.player video {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 14px;
+  border: 1px solid rgba(190, 205, 235, 0.14);
+  background: #05080f;
+}
+
 .counter {
   position: absolute;
   left: 24px;

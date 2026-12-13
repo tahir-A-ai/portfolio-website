@@ -2,7 +2,7 @@
 
 import { useRef, type CSSProperties, type MouseEvent } from "react";
 
-import { ArrowRight } from "@/components/ui/Icons";
+import { ArrowRight, Play } from "@/components/ui/Icons";
 import type { Project } from "@/lib/types";
 
 import { ProjectArt } from "./ProjectArt";
@@ -48,15 +48,22 @@ export function ProjectCard({ project, index, onOpen, style, className }: Projec
         type="button"
         className={`${styles.card} has-spot`}
         aria-haspopup="dialog"
-        aria-label={`${project.title}: ${project.card_summary} View details`}
+        aria-label={`${project.title}: ${project.card_summary}${project.demo_video ? " Includes a demo video." : ""} View details`}
         onClick={() => onOpen(project.slug)}
         onMouseMove={handleMove}
         onMouseLeave={handleLeave}
       >
         <span className="spot" aria-hidden="true" />
         <span className={styles.top}>
-          <span className="muted">
-            {number} · {project.category}
+          <span className={styles.meta}>
+            <span className="muted">
+              {number} · {project.category}
+            </span>
+            {project.demo_video && (
+              <span className={styles.demo} aria-hidden="true">
+                <Play size={11} /> Demo video
+              </span>
+            )}
           </span>
           <span className={styles.arrow} aria-hidden="true">
             <ArrowRight size={16} />

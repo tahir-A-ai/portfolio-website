@@ -27,6 +27,7 @@ class ProjectSerializer(serializers.ModelSerializer):
             "metrics",
             "tech_stack",
             "repo_url",
+            "demo_video",
             "is_internal",
             "illustration",
             "is_featured",

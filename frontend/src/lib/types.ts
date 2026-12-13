@@ -36,6 +36,8 @@ export type Project = {
   metrics: { value: string; label: string }[];
   tech_stack: string[];
   repo_url: string;
+  /** Screen recording on Cloudinary (or local media in development); null when the project has none. */
+  demo_video: string | null;
   is_internal: boolean;
   illustration: ProjectIllustration;
   is_featured: boolean;

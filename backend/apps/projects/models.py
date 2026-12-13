@@ -1,6 +1,29 @@
+from django.conf import settings
+from django.core.exceptions import ValidationError
+from django.core.files.storage import default_storage
+from django.core.validators import FileExtensionValidator
 from django.db import models
 
 from apps.core.utils import unique_slug
+
+MAX_DEMO_VIDEO_MB = 100  # Cloudinary's free plan rejects larger videos.
+
+
+def demo_video_storage():
+    """Cloudinary keeps images and videos apart, so videos need its video storage.
+
+    Without Cloudinary (local development) videos go to the normal media folder.
+    """
+    if "cloudinary_storage" in settings.STORAGES["default"]["BACKEND"]:
+        from cloudinary_storage.storage import VideoMediaCloudinaryStorage
+
+        return VideoMediaCloudinaryStorage()
+    return default_storage
+
+
+def validate_demo_video_size(file) -> None:
+    if file.size > MAX_DEMO_VIDEO_MB * 1024 * 1024:
+        raise ValidationError(f"The video must be {MAX_DEMO_VIDEO_MB} MB or smaller.")
 
 
 class ProjectQuerySet(models.QuerySet):
@@ -35,6 +58,14 @@ class Project(models.Model):
     summary = models.TextField(help_text="Short paragraph at the top of the project details.")
     tech_stack = models.CharField(max_length=300, blank=True, help_text="Comma-separated, e.g. FastAPI, React, Groq.")
     repo_url = models.URLField("repository URL", blank=True)
+    demo_video = models.FileField(
+        upload_to="projects/videos/",
+        storage=demo_video_storage,
+        blank=True,
+        validators=[FileExtensionValidator(["mp4", "webm", "mov"]), validate_demo_video_size],
+        help_text=f'Optional screen recording (MP4, WebM or MOV, up to {MAX_DEMO_VIDEO_MB} MB). '
+        'Adds a "Watch demo" button to the project.',
+    )
     is_internal = models.BooleanField(
         default=False,
         help_text="Shows a note that the code is not public (for company work).",

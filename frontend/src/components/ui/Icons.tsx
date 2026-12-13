@@ -28,6 +28,12 @@ export const ArrowRight = (p: IconProps) => (
   </Icon>
 );
 
+export const Play = (p: IconProps) => (
+  <Icon {...p}>
+    <path d="M6.5 4.5v11l9-5.5z" fill="currentColor" />
+  </Icon>
+);
+
 export const ArrowUpRight = (p: IconProps) => (
   <Icon {...p}>
     <path d="M6 14L14 6M7 6h7v7" />

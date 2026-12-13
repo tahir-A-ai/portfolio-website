@@ -1,3 +1,9 @@
+import shutil
+import tempfile
+
+from django.core.exceptions import ValidationError
+from django.core.files.uploadedfile import SimpleUploadedFile
+from django.test import override_settings
 from django.urls import reverse
 from rest_framework.test import APITestCase
 
@@ -51,3 +57,28 @@ class ProjectApiTests(APITestCase):
     def test_unpublished_project_is_hidden(self):
         response = self.client.get(reverse("projects:project-detail", args=[self.hidden.slug]))
         self.assertEqual(response.status_code, 404)
+
+
+class DemoVideoTests(APITestCase):
+    def setUp(self):
+        self.media = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.media, ignore_errors=True)
+
+    def test_no_video_is_null(self):
+        project = make_project(1)
+        data = self.client.get(reverse("projects:project-detail", args=[project.slug])).json()
+        self.assertIsNone(data["demo_video"])
+
+    def test_video_url_is_absolute(self):
+        with override_settings(MEDIA_ROOT=self.media):
+            project = make_project(1, demo_video=SimpleUploadedFile("demo.mp4", b"0" * 64, content_type="video/mp4"))
+            data = self.client.get(reverse("projects:project-detail", args=[project.slug])).json()
+        self.assertTrue(data["demo_video"].startswith("http://testserver/media/projects/videos/demo"))
+        self.assertTrue(data["demo_video"].endswith(".mp4"))
+
+    def test_rejects_non_video_files(self):
+        project = make_project(1)
+        project.demo_video = SimpleUploadedFile("notes.pdf", b"0" * 64)
+        with self.assertRaises(ValidationError) as ctx:
+            project.full_clean()
+        self.assertIn("demo_video", ctx.exception.message_dict)

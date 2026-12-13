@@ -33,7 +33,7 @@ class ProjectAdmin(ModelAdmin):
     inlines = [ProjectHighlightInline, ProjectMetricInline]
     fieldsets = [
         ("Card", {"fields": ["title", "slug", "category", "context", "card_summary", "illustration"]}),
-        ("Details panel", {"fields": ["summary", "tech_stack", "repo_url", "is_internal"]}),
+        ("Details panel", {"fields": ["summary", "tech_stack", "repo_url", "is_internal", "demo_video"]}),
         ("Display", {"fields": ["is_featured", "is_published", "order"]}),
     ]
 
